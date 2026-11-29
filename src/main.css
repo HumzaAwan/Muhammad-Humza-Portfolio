@@ -8,7 +8,7 @@
 :root {
     --bg-color: #ffffff;
     --text-main: #111111;
-    --accent: #000000;
+    --accent: #ff5f00;
 }
 html.lenis, html.lenis body {
     height: auto;
@@ -90,8 +90,18 @@ body {
 /* Typography & Utilities */
 .font-mono { font-family: 'Space Mono', monospace; }
 .text-stroke {
-    -webkit-text-stroke: 1.5px #111;
+    -webkit-text-stroke: 1.5px var(--accent);
     color: transparent;
+}
+.accent,
+.fill-accent {
+    color: #ff5f00 !important;
+}
+.accent-line {
+    background: var(--accent);
+}
+.accent-rule {
+    border-color: var(--accent);
 }
 /* Initial states for animations */
 .hero-reveal, .hero-img-container {

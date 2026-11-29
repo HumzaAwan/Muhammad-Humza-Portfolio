@@ -64,7 +64,7 @@ function startLoader() {
     // Explicitly set initial states for hero elements to avoid CSS conflicts
     gsap.set(".hero-reveal", { y: 100, autoAlpha: 0 });
     gsap.set(".hero-img-container", { scale: 0.9, autoAlpha: 0 });
-    gsap.set("#navbar", { autoAlpha: 0 });
+    gsap.set("#navbar, #nav-badge", { autoAlpha: 0 });
     const tl = gsap.timeline({
         onComplete: () => {
             // Safety: Ensure loader is gone from DOM flow
@@ -89,7 +89,7 @@ function startLoader() {
     .to('#loader', { yPercent: -100, duration: 0.8, ease: "power4.inOut" })
     .to('#loader-curtain', { yPercent: -100, duration: 0.8, ease: "power4.inOut" }, "-=0.6")
     // Hero Entry
-    .to('#navbar', { autoAlpha: 1, duration: 0.5 })
+    .to('#navbar, #nav-badge', { autoAlpha: 1, duration: 0.5 })
     .to('.hero-reveal', {
         y: 0,
         autoAlpha: 1,
@@ -113,7 +113,7 @@ setTimeout(() => {
         gsap.set("body", { autoAlpha: 1 });
         gsap.to('#loader', { yPercent: -100, duration: 0.5 });
         gsap.set(".hero-reveal", { y: 0, autoAlpha: 1 });
-        gsap.set("#navbar", { autoAlpha: 1 });
+        gsap.set("#navbar, #nav-badge", { autoAlpha: 1 });
     }
 }, 5000);
 

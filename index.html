@@ -34,7 +34,7 @@
     <!-- Navigation -->
     <nav class="fixed top-0 w-full p-8 flex justify-between items-center z-50 mix-blend-difference text-white opacity-0" id="navbar">
         <div class="text-2xl font-black tracking-tighter uppercase cursor-pointer hover:opacity-70 transition-opacity">HUMZA.AI</div>
-        <div class="hidden lg:flex gap-4 xl:gap-6 font-mono text-xs xl:text-sm">
+        <div class="flex flex-wrap justify-center gap-x-4 gap-y-2 font-mono text-[11px] md:text-sm">
             <a href="#about" class="hover:underline underline-offset-4">ABOUT</a>
             <a href="#works" class="hover:underline underline-offset-4">SYSTEMS</a>
             <a href="#expertise" class="hover:underline underline-offset-4">STACK</a>
@@ -42,10 +42,11 @@
             <a href="#industries" class="hover:underline underline-offset-4">INDUSTRY</a>
             <a href="#contact" class="hover:underline underline-offset-4">CONTACT</a>
         </div>
-        <div class="text-xs font-mono border border-white/30 px-3 py-1 rounded-full">
-            AVAILABLE FOR WORK
-        </div>
+        <div class="invisible text-xs font-mono px-3 py-1" aria-hidden="true">AVAILABLE FOR WORK</div>
     </nav>
+    <div id="nav-badge" class="fixed top-8 right-8 z-50 text-xs font-mono border border-[#ff5f00] text-[#ff5f00] px-3 py-1 rounded-full opacity-0">
+        AVAILABLE FOR WORK
+    </div>
     <main class="relative z-10 w-full overflow-hidden">
         <!-- Hero Section -->
         <section class="min-h-screen flex flex-col justify-center relative px-6 md:px-20 pt-24 grid-bg">
@@ -75,7 +76,7 @@
                         <span class="border border-black px-3 py-1 text-xs md:text-sm font-mono">VOICE AI POC TO PROD</span>
                     </div>
                     <div class="pt-8 flex flex-wrap gap-6 hero-reveal">
-                        <a href="#contact" class="magnetic-btn px-10 py-4 bg-black text-white font-bold hover:bg-gray-900 transition-colors shadow-[8px_8px_0px_0px_rgba(0,0,0,0.2)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] border border-black">
+                        <a href="#contact" class="magnetic-btn px-10 py-4 bg-black text-white font-bold hover:bg-gray-900 transition-colors shadow-[8px_8px_0px_0px_#ff5f00] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px] border border-black">
                             START A PROJECT
                         </a>
                         <a href="#works" class="magnetic-btn px-10 py-4 border border-black font-bold hover:bg-black hover:text-white transition-all">
@@ -103,8 +104,8 @@
         <!-- Marquee -->
         <div class="bg-black text-white overflow-hidden border-y border-white/10 z-20 relative">
             <div class="marquee-track flex w-max py-8">
-                <span class="marquee-chunk text-5xl md:text-6xl font-black font-mono tracking-tighter">RAG • MULTIAGENT • MCP • CNN • ML • VOICE AI • POC TO PROD • ML OPS • PRODUCTION ARCHITECTURE •&nbsp;</span>
-                <span class="marquee-chunk text-5xl md:text-6xl font-black font-mono tracking-tighter" aria-hidden="true">RAG • MULTIAGENT • MCP • CNN • ML • VOICE AI • POC TO PROD • ML OPS • PRODUCTION ARCHITECTURE •&nbsp;</span>
+                <span class="marquee-chunk text-5xl md:text-6xl font-black font-mono tracking-tighter">RAG <span class="text-[#ff5f00]">•</span> MULTIAGENT <span class="text-[#ff5f00]">•</span> MCP <span class="text-[#ff5f00]">•</span> CNN <span class="text-[#ff5f00]">•</span> ML <span class="text-[#ff5f00]">•</span> VOICE AI <span class="text-[#ff5f00]">•</span> POC TO PROD <span class="text-[#ff5f00]">•</span> ML OPS <span class="text-[#ff5f00]">•</span> PRODUCTION ARCHITECTURE <span class="text-[#ff5f00]">•</span>&nbsp;</span>
+                <span class="marquee-chunk text-5xl md:text-6xl font-black font-mono tracking-tighter" aria-hidden="true">RAG <span class="text-[#ff5f00]">•</span> MULTIAGENT <span class="text-[#ff5f00]">•</span> MCP <span class="text-[#ff5f00]">•</span> CNN <span class="text-[#ff5f00]">•</span> ML <span class="text-[#ff5f00]">•</span> VOICE AI <span class="text-[#ff5f00]">•</span> POC TO PROD <span class="text-[#ff5f00]">•</span> ML OPS <span class="text-[#ff5f00]">•</span> PRODUCTION ARCHITECTURE <span class="text-[#ff5f00]">•</span>&nbsp;</span>
             </div>
         </div>
         <!-- Bio & Map Section -->
@@ -115,25 +116,25 @@
                         <span class="inline-block border border-black px-4 py-1 rounded-full text-sm font-mono mb-8" data-gsap="fade">NODE_LAHORE</span>
                         <h2 class="text-5xl md:text-7xl font-black mb-8 leading-tight" data-gsap="slide-up">
                             BASED IN <br>
-                            <span class="text-black">LAHORE, PAKISTAN</span>
+                            <span><span class="accent">LAHORE</span>, PAKISTAN</span>
                         </h2>
                         <p class="text-xl text-gray-600 leading-relaxed mb-10 max-w-lg" data-gsap="fade">
                             AI/ML Engineer | Generative AI, LLMs &amp; AI Agents | RAG &amp; ML Systems | AI Architecture &amp; Production Engineering | POC to PROD | Python, FastAPI, LangGraph
                         </p>
                         <!-- Stats -->
                         <div class="grid grid-cols-2 gap-8 mb-12">
-                            <div class="border-l-2 border-black pl-6" data-gsap="fade">
-                                <div class="text-4xl font-bold mb-2">20+</div>
+                            <div class="border-l-2 border-[#ff5f00] bg-transparent pl-6" data-gsap="fade">
+                                <div class="text-4xl font-bold mb-2 text-[#ff5f00]">20+</div>
                                 <div class="text-sm font-mono text-gray-500">PROJECTS DEPLOYED</div>
                             </div>
-                            <div class="border-l-2 border-black pl-6" data-gsap="fade">
-                                <div class="text-4xl font-bold mb-2">3+</div>
+                            <div class="border-l-2 border-[#ff5f00] bg-transparent pl-6" data-gsap="fade">
+                                <div class="text-4xl font-bold mb-2 text-[#ff5f00]">3+</div>
                                 <div class="text-sm font-mono text-gray-500">YEARS EXP.</div>
                             </div>
                         </div>
                     </div>
                     <!-- Interactive Map -->
-                    <div class="relative h-[400px] md:h-[500px] bg-gray-50 border border-gray-200 rounded-2xl overflow-hidden" id="map-container" data-gsap="scale-in">
+                    <div class="relative h-[400px] md:h-[500px] bg-gray-50 border border-gray-200 border-t-4 border-t-[#ff5f00] rounded-2xl overflow-hidden" id="map-container" data-gsap="scale-in">
                         <iframe
                             title="Map of Lahore, Pakistan"
                             class="lahore-map absolute inset-0 h-full w-full border-0"
@@ -178,9 +179,9 @@
                         <div class="text-xs uppercase text-gray-500 mt-2">Minutes</div>
                     </div>
                     <div class="bg-white text-black p-6 border border-white rounded-lg relative overflow-hidden">
-                        <div class="text-5xl md:text-6xl font-black font-mono age-digit relative z-10" id="seconds">00</div>
+                        <div class="text-5xl md:text-6xl font-black font-mono age-digit relative z-10 text-[#ff5f00]" id="seconds">00</div>
                         <div class="text-xs uppercase text-gray-800 mt-2 relative z-10 font-bold">Seconds</div>
-                        <div class="absolute bottom-0 left-0 h-1 bg-black transition-all duration-1000 ease-linear w-full" id="sec-bar"></div>
+                        <div class="absolute bottom-0 left-0 h-1 transition-all duration-1000 ease-linear w-full accent-line" id="sec-bar"></div>
                     </div>
                 </div>
                 <div class="mt-12 text-gray-500 font-mono text-xs">
@@ -197,7 +198,7 @@
                 <div class="flex gap-20 px-20 pl-[20vw]" id="works-wrapper">
                     <!-- Card 1: Voice multi-agent -->
                     <div class="work-item w-[80vw] md:w-[640px] h-[62vh] relative group cursor-pointer">
-                        <div class="absolute inset-0 bg-gray-100 transform rotate-2 group-hover:rotate-0 transition-transform duration-500 border border-black"></div>
+                        <div class="absolute inset-0 bg-[#ff5f00] transform rotate-2 group-hover:rotate-0 transition-transform duration-500 border border-black"></div>
                         <div class="absolute inset-0 bg-white border border-black p-8 flex flex-col justify-between transform group-hover:-translate-y-2 transition-transform duration-500">
                             <div class="w-full h-[36%] overflow-hidden bg-black text-white mb-4 relative schema-panel">
                                 <div class="absolute top-2 right-2 bg-white text-black text-xs font-mono px-2 py-1">VOICE / MULTI-AGENT</div>
@@ -224,7 +225,7 @@
                     </div>
                     <!-- Card 2: Legal RAG -->
                     <div class="work-item w-[80vw] md:w-[640px] h-[62vh] relative group cursor-pointer mt-20">
-                        <div class="absolute inset-0 bg-gray-900 transform -rotate-2 group-hover:rotate-0 transition-transform duration-500 border border-black"></div>
+                        <div class="absolute inset-0 bg-[#ff5f00] transform -rotate-2 group-hover:rotate-0 transition-transform duration-500 border border-black"></div>
                         <div class="absolute inset-0 bg-black text-white border border-gray-800 p-8 flex flex-col justify-between transform group-hover:-translate-y-2 transition-transform duration-500">
                             <div class="w-full h-[36%] overflow-hidden bg-white text-black mb-4 relative schema-panel">
                                 <div class="absolute top-2 right-2 bg-black text-white text-xs font-mono px-2 py-1">LEGAL RAG</div>
@@ -254,7 +255,7 @@
                     </div>
                     <!-- Card 3: Finance assistant -->
                     <div class="work-item w-[80vw] md:w-[640px] h-[62vh] relative group cursor-pointer">
-                        <div class="absolute inset-0 bg-gray-200 transform rotate-1 group-hover:rotate-0 transition-transform duration-500 border border-black"></div>
+                        <div class="absolute inset-0 bg-[#ff5f00] transform rotate-1 group-hover:rotate-0 transition-transform duration-500 border border-black"></div>
                         <div class="absolute inset-0 bg-white border border-black p-8 flex flex-col justify-between transform group-hover:-translate-y-2 transition-transform duration-500">
                             <div class="w-full h-[36%] overflow-hidden bg-black text-white mb-4 relative schema-panel">
                                 <div class="absolute top-2 right-2 bg-white text-black text-xs font-mono px-2 py-1">LANGGRAPH</div>
@@ -281,7 +282,7 @@
                         </div>
                     </div>
                     <div class="w-[20vw] shrink-0 flex items-center justify-center">
-                        <a href="https://github.com/HumzaAwan" target="_blank" rel="noopener noreferrer" class="w-32 h-32 rounded-full border border-black flex items-center justify-center hover:bg-black hover:text-white transition-all text-sm font-mono font-bold group">
+                        <a href="https://github.com/HumzaAwan" target="_blank" rel="noopener noreferrer" class="w-32 h-32 rounded-full border border-[#ff5f00] text-[#ff5f00] flex items-center justify-center hover:bg-[#ff5f00] hover:text-black transition-all text-sm font-mono font-bold group">
                             GITHUB <i class="ri-arrow-right-line ml-1 group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     </div>
@@ -293,18 +294,18 @@
         <section id="contact" class="py-32 bg-black text-white relative overflow-hidden">
             <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
             <div class="container mx-auto px-6 relative z-10 flex flex-col items-center text-center">
-                <h2 class="text-6xl md:text-9xl font-black mb-12 hover:tracking-wide transition-all duration-500 cursor-default">GET IN TOUCH</h2>
+                <h2 class="text-6xl md:text-9xl font-black mb-12 hover:tracking-wide transition-all duration-500 cursor-default">GET IN <span class="fill-accent">TOUCH</span></h2>
                 <div class="flex flex-wrap justify-center gap-8 mb-20">
-                    <a href="https://github.com/HumzaAwan" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-20 h-20 md:w-24 md:h-24 rounded-full border border-gray-700 flex items-center justify-center text-3xl hover:bg-white hover:text-black hover:scale-110 transition-all duration-300" aria-label="GitHub">
+                    <a href="https://github.com/HumzaAwan" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-20 h-20 md:w-24 md:h-24 rounded-full border border-gray-700 flex items-center justify-center text-3xl hover:bg-[#ff5f00] hover:text-black hover:border-[#ff5f00] hover:scale-110 transition-all duration-300" aria-label="GitHub">
                         <i class="ri-github-fill"></i>
                     </a>
-                    <a href="https://linkedin.com/in/muhammad-humza-b53b0524a" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-20 h-20 md:w-24 md:h-24 rounded-full border border-gray-700 flex items-center justify-center text-3xl hover:bg-white hover:text-black hover:scale-110 transition-all duration-300" aria-label="LinkedIn">
+                    <a href="https://linkedin.com/in/muhammad-humza-b53b0524a" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-20 h-20 md:w-24 md:h-24 rounded-full border border-gray-700 flex items-center justify-center text-3xl hover:bg-[#ff5f00] hover:text-black hover:border-[#ff5f00] hover:scale-110 transition-all duration-300" aria-label="LinkedIn">
                         <i class="ri-linkedin-fill"></i>
                     </a>
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=humzaawan02@gmail.com" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-20 h-20 md:w-24 md:h-24 rounded-full border border-gray-700 flex items-center justify-center text-3xl hover:bg-white hover:text-black hover:scale-110 transition-all duration-300" aria-label="Email">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=humzaawan02@gmail.com" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-20 h-20 md:w-24 md:h-24 rounded-full border border-gray-700 flex items-center justify-center text-3xl hover:bg-[#ff5f00] hover:text-black hover:border-[#ff5f00] hover:scale-110 transition-all duration-300" aria-label="Email">
                         <i class="ri-mail-send-fill"></i>
                     </a>
-                    <a href="https://wa.me/923173049981" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-20 h-20 md:w-24 md:h-24 rounded-full border border-gray-700 flex items-center justify-center text-3xl hover:bg-white hover:text-black hover:scale-110 transition-all duration-300" aria-label="WhatsApp">
+                    <a href="https://wa.me/923173049981" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-20 h-20 md:w-24 md:h-24 rounded-full border border-gray-700 flex items-center justify-center text-3xl hover:bg-[#ff5f00] hover:text-black hover:border-[#ff5f00] hover:scale-110 transition-all duration-300" aria-label="WhatsApp">
                         <i class="ri-whatsapp-fill"></i>
                     </a>
                 </div>

@@ -58,6 +58,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+    border-top: 2px solid var(--accent);
     transition: border-color 160ms ease;
 }
 .xp-card.s3 { grid-column: span 3; }
@@ -88,7 +89,10 @@
 .xp-idx {
     font-family: "Space Mono", monospace;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--accent);
+}
+.xp-card:hover {
+    border-top-color: var(--accent);
 }
 .xp-line,
 .xp-note,
@@ -196,8 +200,7 @@
     top: 22px;
     bottom: 22px;
     width: 2px;
-    background: currentColor;
-    opacity: 0.85;
+    background: var(--accent);
 }
 .xp-role {
     position: relative;
@@ -213,8 +216,8 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: currentColor;
-    box-shadow: 0 0 0 4px #ffffff;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px var(--accent);
 }
 .xp-role .xp-kicker { display: block; margin-bottom: 8px; }
 .xp-edu {
@@ -285,6 +288,10 @@
 .xp-mist .xp-ind article {
     background: #ffffff;
     border-color: rgba(0, 0, 0, 0.16);
+    border-top: 2px solid var(--accent);
+}
+.xp-mist .xp-ind i {
+    color: var(--accent);
 }
 .xp-light .xp-eng li { border-left-color: rgba(0, 0, 0, 0.28); }
 .xp-light .xp-role:hover,
