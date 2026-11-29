@@ -258,24 +258,38 @@ updateTimeBasedStats();
 
 // 9. Horizontal Scroll (Advanced - Bug Fixes)
 const worksWrapper = document.querySelector("#works-wrapper");
+const worksLayout = window.matchMedia("(min-width: 768px)");
+let worksTween = null;
 function getScrollAmount() {
     let worksWidth = worksWrapper.scrollWidth;
-    // Ensure we don't return positive values if content fits screen
     return -Math.max(0, worksWidth - window.innerWidth);
 }
-const tween = gsap.to(worksWrapper, {
-    x: getScrollAmount,
-    ease: "none"
-});
-ScrollTrigger.create({
-    trigger: "#works-container",
-    start: "top top",
-    end: () => "+=" + (worksWrapper.scrollWidth - window.innerWidth),
-    pin: true,
-    animation: tween,
-    scrub: 1,
-    invalidateOnRefresh: true,
-    anticipatePin: 1
+function setupWorksScroll() {
+    if (worksTween) {
+        worksTween.scrollTrigger && worksTween.scrollTrigger.kill();
+        worksTween.kill();
+        worksTween = null;
+    }
+    gsap.set(worksWrapper, { clearProps: "transform" });
+    if (!worksLayout.matches) return;
+    worksTween = gsap.to(worksWrapper, {
+        x: getScrollAmount,
+        ease: "none",
+        scrollTrigger: {
+            trigger: "#works-container",
+            start: "top top",
+            end: () => "+=" + Math.max(0, worksWrapper.scrollWidth - window.innerWidth),
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            anticipatePin: 1
+        }
+    });
+}
+setupWorksScroll();
+worksLayout.addEventListener("change", () => {
+    setupWorksScroll();
+    ScrollTrigger.refresh();
 });
 window.addEventListener("load", () => {
     ScrollTrigger.refresh();

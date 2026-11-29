@@ -203,8 +203,194 @@ body {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
 }
+.hero-seal {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 7.5rem;
+    height: 7.5rem;
+    pointer-events: none;
+}
+.hero-seal-spin {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: seal-spin 24s linear infinite;
+    transform-origin: 50% 50%;
+}
+.hero-seal-spin-rev {
+    animation-duration: 16s;
+    animation-direction: reverse;
+}
+.hero-seal-core {
+    position: absolute;
+    inset: 27%;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: "Space Mono", monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+}
+@media (max-width: 1023px) {
+    .hero-seal {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 6.25rem;
+        height: 6.25rem;
+        margin: 0.35rem 0 0 auto;
+    }
+    .hero-seal-core { font-size: 8px; }
+    body { cursor: auto; }
+}
+@media (max-width: 767px) {
+    #works-container {
+        height: auto;
+        position: relative;
+        overflow: visible;
+        display: block;
+        padding: 4.5rem 1.15rem 2.5rem;
+    }
+    #works-container h2 {
+        font-size: 2.25rem;
+        top: 1.25rem;
+        left: 1.15rem;
+    }
+    #works-wrapper {
+        flex-direction: column;
+        gap: 1.75rem;
+        width: 100%;
+        padding: 0;
+        transform: none !important;
+    }
+    .work-item {
+        width: 100% !important;
+        height: auto !important;
+        margin-top: 0 !important;
+    }
+    .work-item > .work-card {
+        position: relative !important;
+        inset: auto !important;
+        height: auto;
+        padding: 1.25rem;
+    }
+    .work-item .h-\[46\%\] {
+        height: 10rem !important;
+    }
+    .works-end {
+        width: 100%;
+        padding: 0.5rem 0 0;
+    }
+}
+@media (min-width: 1024px) {
+    .hero-seal {
+        width: 8.5rem;
+        height: 8.5rem;
+        right: -7.7rem;
+        top: 0.45rem;
+    }
+    .hero-seal-core { font-size: 9px; }
+}
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+.hero-field {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.hero-mesh {
+    position: absolute;
+    height: auto;
+    opacity: 0.22;
+}
+.hero-mesh-tl {
+    top: 0;
+    left: 0;
+    width: min(48vw, 540px);
+}
+.hero-mesh-bl {
+    bottom: -1.5rem;
+    left: -1rem;
+    width: min(36vw, 400px);
+    -webkit-mask-image: radial-gradient(circle at 0 100%, #000 28%, transparent 68%);
+    mask-image: radial-gradient(circle at 0 100%, #000 28%, transparent 68%);
+}
+.hero-node {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #111;
+    opacity: 0.16;
+    translate: -50% -50%;
+}
+.hero-node.is-hollow {
+    background: transparent;
+    border: 1px solid #111;
+    width: 7px;
+    height: 7px;
+    opacity: 0.14;
+}
+.hero-node.is-accent {
+    background: #ff5f00;
+    border: 0;
+    box-shadow: none;
+    opacity: 0.22;
+}
+.hero-node.is-pulse {
+    animation: node-pulse 3.4s ease-in-out infinite;
+}
+.hero-node.is-drift {
+    animation: node-drift 9s ease-in-out infinite;
+}
+.hero-node.is-pulse.is-drift {
+    animation: node-pulse 3.4s ease-in-out infinite, node-drift 9s ease-in-out infinite;
+}
+.hero-net {
+    position: absolute;
+    z-index: 0;
+    width: min(26vw, 190px);
+    height: auto;
+    top: 8%;
+    right: 3%;
+    left: auto;
+    opacity: 0.18;
+    pointer-events: none;
+}
+.hero-net-dot {
+    animation: node-pulse 2.6s ease-in-out infinite;
+}
+@media (min-width: 1024px) {
+    .hero-net {
+        width: 180px;
+        top: 11%;
+        right: 6%;
+        left: auto;
+    }
+}
+@keyframes node-pulse {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.28; }
+}
+@keyframes node-drift {
+    0%, 100% { translate: -50% -50%; }
+    50% { translate: calc(-50% + 8px) calc(-50% - 6px); }
+}
 @media (prefers-reduced-motion: reduce) {
     .marquee-track { animation: none; }
+    .hero-seal-spin { animation: none; }
+    .hero-node,
+    .hero-net-dot { animation: none; }
 }
 
 /* Custom Tailwind Animations */
