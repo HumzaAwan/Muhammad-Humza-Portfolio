@@ -1,0 +1,19 @@
+# Search and answer-engine crawlers may read the public portfolio.
+# Training crawlers are not given a separate grant. This file does not block them either.
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://muhammad-humza-portfolio.vercel.app/sitemap.xml

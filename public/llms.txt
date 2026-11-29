@@ -1,0 +1,51 @@
+# Muhammad Humza
+
+AI/ML Engineer in Lahore, Pakistan. Builds generative AI, agentic systems, RAG, voice AI, and production machine learning.
+
+## Profiles
+
+- Site: https://muhammad-humza-portfolio.vercel.app/
+- GitHub: https://github.com/HumzaAwan
+- LinkedIn: https://www.linkedin.com/in/muhammad-humza-b53b0524a
+- Email: humzaawan02@gmail.com
+
+## Experience
+
+- AI/ML Engineer, Yamsol (Jun 2025–present): NEMT voice agents, dispatch, ETA and will-call models.
+- AI/ML Engineer, Vebtual (Feb 2024–Apr 2025): retail forecasting, clinical text models, manufacturing maintenance, legal RAG, and a therapy-chatbot emotion system.
+- BS Business Analytics, FAST NUCES (2021–2025).
+
+## Projects
+
+- NEMT Voice Mesh: orchestrator with dispatcher, manager, and broker agents, 18+ tools, Twilio, sub-second inference on 200+ daily requests.
+- Legal RAG: 500+ legal PDFs, hierarchical and semantic chunks, Pinecone plus BM25. About 40% less research time on that engagement.
+- Finance assistant: 7-node LangGraph, hybrid RAG, FastAPI, 59 regression tests.
+
+## Questions
+
+Who is Muhammad Humza?
+Muhammad Humza is an AI/ML engineer based in Lahore, Pakistan. He builds generative AI, agentic systems, retrieval-augmented generation, voice AI, and production machine learning.
+
+What does he specialize in?
+Large language models, multi-agent systems, RAG, LangGraph, LangChain, MCP, and taking those systems from a proof of concept into production.
+
+What production systems has he developed?
+At Yamsol, the NEMT Voice Mesh: one orchestrator with dispatcher, manager, and broker agents, 18+ tools, and Twilio voice on 200+ requests a day. At Vebtual, a legal RAG system over 500+ PDFs, retail forecasts, clinical text models, a manufacturing maintenance model, and a computer-vision emotion system.
+
+What is his RAG experience?
+The legal system uses hierarchical and semantic chunking, OpenAI embeddings in Pinecone, and BM25. Manual research time on that engagement fell about 40%. The finance assistant adds Chroma, rank fusion, and a cross-encoder.
+
+Which industries?
+Healthcare and NEMT, transportation logistics on that desk, legal research, retail forecasting, and manufacturing maintenance. Telephony was the channel for the NEMT voice agents.
+
+How to contact him?
+Email humzaawan02@gmail.com. GitHub: https://github.com/HumzaAwan. LinkedIn: https://www.linkedin.com/in/muhammad-humza-b53b0524a.
+
+## Sections
+
+- About: https://muhammad-humza-portfolio.vercel.app/#about
+- Systems: https://muhammad-humza-portfolio.vercel.app/#works
+- Stack: https://muhammad-humza-portfolio.vercel.app/#expertise
+- Experience: https://muhammad-humza-portfolio.vercel.app/#experience
+- Industries: https://muhammad-humza-portfolio.vercel.app/#industries
+- Contact: https://muhammad-humza-portfolio.vercel.app/#contact

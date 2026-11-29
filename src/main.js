@@ -81,8 +81,8 @@ function startLoader() {
         duration: 2,
         ease: "power2.inOut",
         onUpdate: () => {
-            const el = document.getElementById('loader-percent');
-            if(el) el.innerText = Math.floor(count.val) + "%";
+            const el = document.getElementById('loader-num');
+            if(el) el.innerText = Math.floor(count.val);
         }
     })
     // Curtain Up

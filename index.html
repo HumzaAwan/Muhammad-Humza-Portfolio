@@ -3,8 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammad Humza — AI/ML Architect</title>
-    <meta name="description" content="AI/ML Engineer architecting LLM agents, RAG systems, and production ML. Based in Gulberg, Lahore.">
+    <title>Muhammad Humza — AI/ML Engineer</title>
+    <meta name="description" content="Muhammad Humza is an AI/ML engineer in Lahore, Pakistan. He builds generative AI, agentic systems, RAG, voice AI, and production machine learning.">
+    <meta name="author" content="Muhammad Humza">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://muhammad-humza-portfolio.vercel.app/">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Muhammad Humza — AI/ML Engineer">
+    <meta property="og:description" content="Generative AI, agentic systems, RAG, voice AI, and production machine learning. Based in Lahore, Pakistan.">
+    <meta property="og:url" content="https://muhammad-humza-portfolio.vercel.app/">
+    <meta property="og:image" content="https://muhammad-humza-portfolio.vercel.app/humza-portrait.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Muhammad Humza — AI/ML Engineer">
+    <meta name="twitter:description" content="Generative AI, agentic systems, RAG, voice AI, and production machine learning. Based in Lahore, Pakistan.">
+    <meta name="twitter:image" content="https://muhammad-humza-portfolio.vercel.app/humza-portrait.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://muhammad-humza-portfolio.vercel.app/#website",
+          "url": "https://muhammad-humza-portfolio.vercel.app/",
+          "name": "Muhammad Humza",
+          "description": "Portfolio of Muhammad Humza, an AI/ML engineer in Lahore, Pakistan.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://muhammad-humza-portfolio.vercel.app/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://muhammad-humza-portfolio.vercel.app/#profile",
+          "url": "https://muhammad-humza-portfolio.vercel.app/",
+          "name": "Muhammad Humza — AI/ML Engineer",
+          "isPartOf": { "@id": "https://muhammad-humza-portfolio.vercel.app/#website" },
+          "mainEntity": { "@id": "https://muhammad-humza-portfolio.vercel.app/#person" },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://muhammad-humza-portfolio.vercel.app/#person",
+          "name": "Muhammad Humza",
+          "jobTitle": "AI/ML Engineer",
+          "description": "AI/ML engineer focused on generative AI, agentic systems, RAG, voice AI, and production machine learning.",
+          "url": "https://muhammad-humza-portfolio.vercel.app/",
+          "image": "https://muhammad-humza-portfolio.vercel.app/humza-portrait.png",
+          "email": "mailto:humzaawan02@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lahore",
+            "addressCountry": "PK"
+          },
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Yamsol"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "National University of Computer and Emerging Sciences"
+          },
+          "knowsAbout": [
+            "Generative AI",
+            "Agentic AI",
+            "Large language models",
+            "Retrieval-augmented generation",
+            "LangGraph",
+            "LangChain",
+            "Voice AI",
+            "Machine learning",
+            "Computer vision"
+          ],
+          "sameAs": [
+            "https://github.com/HumzaAwan",
+            "https://www.linkedin.com/in/muhammad-humza-b53b0524a"
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://muhammad-humza-portfolio.vercel.app/#systems",
+          "name": "Selected systems",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "NEMT Voice Mesh",
+                "description": "Multi-agent voice system for medical transport dispatch, with an orchestrator and role-scoped tools."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "CreativeWork",
+                "name": "Legal RAG Stack",
+                "description": "Retrieval system over 500+ legal PDFs using hierarchical chunking, Pinecone, and BM25."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Finance Assistant",
+                "programmingLanguage": "Python",
+                "description": "Seven-node LangGraph assistant for transactions, budgets, health scoring, and anomaly checks."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- Remix Icons -->
@@ -27,7 +138,7 @@
     <div class="cursor-outline hidden md:block"></div>
     <!-- Splash Screen -->
     <div class="loader-overlay" id="loader">
-        <div class="text-6xl md:text-9xl font-black tracking-tighter mix-blend-difference" id="loader-percent">000</div>
+        <div class="text-6xl md:text-9xl font-black tracking-tighter text-white" id="loader-percent"><span id="loader-num">000</span><span class="fill-accent">%</span></div>
         <div class="text-xs font-mono mt-4 tracking-widest uppercase opacity-50">Loading systems</div>
     </div>
     <div class="loader-curtain" id="loader-curtain"></div>
@@ -89,7 +200,7 @@
                 </div>
                 <div class="order-1 lg:order-2 flex justify-center relative">
                     <div class="hero-img-container w-full max-w-md aspect-[4/5] relative group">
-                        <img src="/humza-portrait.png" alt="Muhammad Humza" class="w-full h-full object-cover object-top">
+                        <img src="/humza-portrait.png" alt="Portrait of Muhammad Humza, AI/ML engineer in Lahore" width="768" height="1024" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-top">
                         <div class="absolute inset-0 border border-white/20 pointer-events-none"></div>
                         <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-4 py-2 text-xs font-mono font-bold border border-black">
                             LAHORE · PAKISTAN
@@ -143,6 +254,9 @@
                         ></iframe>
                         <div class="absolute top-4 left-4 z-10 bg-white/90 px-3 py-1 text-xs font-mono text-gray-500">PAKISTAN</div>
                         <div class="absolute top-4 right-4 z-10 bg-white/90 px-3 py-1 text-xs font-mono font-bold">LAHORE · PAKISTAN</div>
+                        <div class="pointer-events-none absolute left-[52%] top-[47%] z-10 -translate-x-1/2 -translate-y-full" aria-hidden="true">
+                            <i class="ri-map-pin-fill text-3xl text-[#ff5f00] drop-shadow-md"></i>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -200,18 +314,9 @@
                     <div class="work-item w-[80vw] md:w-[640px] h-[62vh] relative group cursor-pointer">
                         <div class="absolute inset-0 bg-[#ff5f00] transform rotate-2 group-hover:rotate-0 transition-transform duration-500 border border-black"></div>
                         <div class="absolute inset-0 bg-white border border-black p-8 flex flex-col justify-between transform group-hover:-translate-y-2 transition-transform duration-500">
-                            <div class="w-full h-[36%] overflow-hidden bg-black text-white mb-4 relative schema-panel">
+                            <div class="w-full h-[46%] overflow-hidden bg-[#f6f1e7] mb-4 relative">
+                                <img src="/nemt-dispatch.jpg" alt="Diagram of the NEMT multi-agent dispatch system: voice interface, orchestrator, and role-based access" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-full object-contain object-center">
                                 <div class="absolute top-2 right-2 bg-white text-black text-xs font-mono px-2 py-1">VOICE / MULTI-AGENT</div>
-                                <div class="p-5 h-full flex flex-col justify-between font-mono text-[10px] md:text-xs tracking-wide">
-                                    <div class="border border-white/30 px-3 py-2 text-center">ORCHESTRATOR</div>
-                                    <div class="flex justify-center gap-6 text-white/40">↓ tools · RBAC ↓</div>
-                                    <div class="grid grid-cols-3 gap-2">
-                                        <div class="border border-white/40 px-2 py-2 text-center">DISPATCHER<br><span class="opacity-50">agent</span></div>
-                                        <div class="border border-white/40 px-2 py-2 text-center">MANAGER<br><span class="opacity-50">agent</span></div>
-                                        <div class="border border-white/40 px-2 py-2 text-center">BROKER<br><span class="opacity-50">agent</span></div>
-                                    </div>
-                                    <div class="text-white/50 text-center">18+ tools · STT/TTS/VAD · WebSockets</div>
-                                </div>
                             </div>
                             <div>
                                 <h3 class="text-3xl md:text-4xl font-bold mb-2">NEMT Voice Mesh</h3>
@@ -227,21 +332,9 @@
                     <div class="work-item w-[80vw] md:w-[640px] h-[62vh] relative group cursor-pointer mt-20">
                         <div class="absolute inset-0 bg-[#ff5f00] transform -rotate-2 group-hover:rotate-0 transition-transform duration-500 border border-black"></div>
                         <div class="absolute inset-0 bg-black text-white border border-gray-800 p-8 flex flex-col justify-between transform group-hover:-translate-y-2 transition-transform duration-500">
-                            <div class="w-full h-[36%] overflow-hidden bg-white text-black mb-4 relative schema-panel">
+                            <div class="w-full h-[46%] overflow-hidden bg-[#f6f1e7] mb-4 relative">
+                                <img src="/legal-rag.jpg" alt="Diagram of the legal RAG assistant: 500+ PDFs, hybrid retrieval, and a 40 percent drop in research time" width="1024" height="576" loading="lazy" decoding="async" class="w-full h-full object-contain object-center">
                                 <div class="absolute top-2 right-2 bg-black text-white text-xs font-mono px-2 py-1">LEGAL RAG</div>
-                                <div class="p-5 h-full flex flex-col justify-between font-mono text-[10px] md:text-xs tracking-wide">
-                                    <div class="grid grid-cols-3 gap-2 text-center">
-                                        <div class="border border-black/30 px-2 py-2">500+ PDFs</div>
-                                        <div class="border border-black/30 px-2 py-2">Clause chunks</div>
-                                        <div class="border border-black/30 px-2 py-2">OpenAI emb.</div>
-                                    </div>
-                                    <div class="text-center opacity-50">↓ hybrid retrieval ↓</div>
-                                    <div class="grid grid-cols-2 gap-2 text-center">
-                                        <div class="border border-black px-2 py-2">DENSE · PINECONE</div>
-                                        <div class="border border-black px-2 py-2">SPARSE · BM25</div>
-                                    </div>
-                                    <div class="text-center opacity-70">−40% legal research time · US law firm</div>
-                                </div>
                             </div>
                             <div>
                                 <h3 class="text-3xl md:text-4xl font-bold mb-2">Legal RAG Stack</h3>
@@ -257,19 +350,9 @@
                     <div class="work-item w-[80vw] md:w-[640px] h-[62vh] relative group cursor-pointer">
                         <div class="absolute inset-0 bg-[#ff5f00] transform rotate-1 group-hover:rotate-0 transition-transform duration-500 border border-black"></div>
                         <div class="absolute inset-0 bg-white border border-black p-8 flex flex-col justify-between transform group-hover:-translate-y-2 transition-transform duration-500">
-                            <div class="w-full h-[36%] overflow-hidden bg-black text-white mb-4 relative schema-panel">
+                            <div class="w-full h-[46%] overflow-hidden bg-[#f6f1e7] mb-4 relative">
+                                <img src="/finance-assistant.jpg" alt="Screenshot-style poster of the AI finance assistant, with spending charts and a chat panel" width="1024" height="682" loading="lazy" decoding="async" class="w-full h-full object-contain object-center">
                                 <div class="absolute top-2 right-2 bg-white text-black text-xs font-mono px-2 py-1">LANGGRAPH</div>
-                                <div class="p-5 h-full flex flex-col justify-between font-mono text-[10px] md:text-xs tracking-wide">
-                                    <div class="text-center border border-white/30 px-2 py-2">7-NODE AGENT GRAPH</div>
-                                    <div class="grid grid-cols-4 gap-1 text-center opacity-80">
-                                        <div class="border border-white/20 py-1">query</div>
-                                        <div class="border border-white/20 py-1">budget</div>
-                                        <div class="border border-white/20 py-1">health</div>
-                                        <div class="border border-white/20 py-1">anomaly</div>
-                                    </div>
-                                    <div class="text-center">BM25 + Chroma + RRF + rerank</div>
-                                    <div class="text-white/50 text-center">FastAPI · Redis · SSE · Prometheus · FCA guardrail</div>
-                                </div>
                             </div>
                             <div>
                                 <h3 class="text-3xl md:text-4xl font-bold mb-2">Finance Assistant</h3>
