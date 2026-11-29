@@ -12,7 +12,7 @@ Senior AI/ML Engineer in Lahore, Pakistan. This repository is the source for his
 
 - **Yamsol**, AI/ML Engineer (Jun 2025–present): production voice AI, predictive models for transportation, FastAPI/Python backends, and observability.
 - **Freelance** (Jun 2023–present): international client work, end-to-end AI development, delivery, and technical communication.
-- **Vebtual Ltd**, AI/ML Developer (Feb 2024–Apr 2025): client-facing AI, RAG, document processing, and applied machine learning.
+- **Vebtual Ltd**, AI/ML Engineer (Feb 2024–Apr 2025): client-facing AI, RAG, document processing, and applied machine learning.
 
 ## Run locally
 

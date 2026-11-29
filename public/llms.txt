@@ -25,7 +25,7 @@ Senior AI/ML Engineer in Lahore, Pakistan. Builds generative AI, agentic systems
 ## Questions
 
 Who is Muhammad Humza?
-Muhammad Humza is an AI/ML engineer based in Lahore, Pakistan. He builds generative AI, agentic systems, retrieval-augmented generation, voice AI, and production machine learning.
+Muhammad Humza is a senior AI/ML engineer based in Lahore, Pakistan. He builds generative AI, agentic systems, retrieval-augmented generation, voice AI, and production machine learning.
 
 What does he specialize in?
 Large language models, multi-agent systems, RAG, LangGraph, LangChain, MCP, and taking those systems from a proof of concept into production.
