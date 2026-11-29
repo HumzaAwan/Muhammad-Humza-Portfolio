@@ -220,6 +220,16 @@
     box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px var(--accent);
 }
 .xp-role .xp-kicker { display: block; margin-bottom: 8px; }
+.xp-role ul {
+    margin: 8px 0 0;
+    padding-left: 1.05rem;
+}
+.xp-role li { margin: 4px 0; }
+.xp-light .xp-role li {
+    color: rgba(0, 0, 0, 0.78);
+    font-size: 15px;
+    line-height: 1.55;
+}
 .xp-edu {
     margin-top: 10px;
     font-family: "Space Mono", monospace;

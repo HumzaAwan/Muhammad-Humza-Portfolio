@@ -1,6 +1,6 @@
 # Muhammad Humza
 
-AI/ML Engineer in Lahore, Pakistan. Builds generative AI, agentic systems, RAG, voice AI, and production machine learning.
+Senior AI/ML Engineer in Lahore, Pakistan. Builds generative AI, agentic systems, RAG, voice AI, and production machine learning.
 
 ## Profiles
 
@@ -11,8 +11,9 @@ AI/ML Engineer in Lahore, Pakistan. Builds generative AI, agentic systems, RAG, 
 
 ## Experience
 
-- AI/ML Engineer, Yamsol (Jun 2025–present): NEMT voice agents, dispatch, ETA and will-call models.
-- AI/ML Engineer, Vebtual (Feb 2024–Apr 2025): retail forecasting, clinical text models, manufacturing maintenance, legal RAG, and a therapy-chatbot emotion system.
+- AI/ML Engineer, YAMSOL (Jun 2025–present): production AI for NEMT, including voice agents, multi-agent dispatch, a real-time dispatch board, and ETA and will-call models, across Python, FastAPI, deployment, and observability.
+- AI/ML Engineer, Vebtual (Feb 2024–Apr 2025): predictive models for retail, clinical, and manufacturing work, an enterprise legal RAG system, and a dual-modal emotion system for a real-time therapy chatbot.
+- Freelance Senior AI/ML Engineer (Jun 2023–present): end-to-end AI/ML systems for international clients, from problem analysis and architecture through development, integration, deployment, and technical communication.
 - BS Business Analytics, FAST NUCES (2021–2025).
 
 ## Projects

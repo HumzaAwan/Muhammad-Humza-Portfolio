@@ -16,26 +16,22 @@
     "vite-plugin-javascript-obfuscator": "^3.1.0",
     "vite-plugin-singlefile": "^2.3.0"
   },
-  "description": "A free, open-source portfolio template built with Vite, Tailwind CSS, GSAP, and JS obfuscation for single-file deployment.",
+  "description": "Portfolio of Muhammad Humza, a senior AI/ML engineer in Lahore. Production voice AI, multi-agent systems, RAG, and machine learning.",
+  "author": "Muhammad Humza",
   "repository": {
     "type": "git",
     "url": "https://github.com/HumzaAwan/Muhammad-Humza-Portfolio.git"
   },
   "license": "MIT",
   "keywords": [
-    "portfolio",
-    "portfolio-template",
-    "vite",
-    "tailwindcss",
-    "gsap",
-    "smooth-scroll",
-    "creative-portfolio",
-    "web-developer",
-    "ui-ux-design",
-    "single-file-bundle",
-    "javascript-obfuscation",
-    "react-alternative",
-    "frontend-template",
-    "open-source-portfolio"
+    "muhammad-humza",
+    "ai-engineer",
+    "machine-learning",
+    "generative-ai",
+    "multi-agent",
+    "rag",
+    "voice-ai",
+    "langgraph",
+    "portfolio"
   ]
 }

@@ -317,13 +317,18 @@ const DOMAINS = [
 const ROLES = [
     {
         when: "Jun 2025 — Present",
-        title: "AI/ML Engineer · Yamsol",
-        text: "Voice agents for NEMT, a live dispatch board, and the ETA and will-call models behind it. Lahore.",
+        title: "AI/ML Engineer · YAMSOL",
+        text: "Developing production AI systems for Non-Emergency Medical Transportation (NEMT), including voice agents, multi-agent dispatch workflows, a real-time dispatch board, and predictive models for ETA and will-call time estimation. Working across Python and FastAPI backend services, real-time integrations, deployment, and observability to build reliable AI-powered transportation operations.",
     },
     {
         when: "Feb 2024 — Apr 2025",
         title: "AI/ML Engineer · Vebtual",
-        text: "Retail, clinical, and manufacturing models, a legal RAG system, and a dual-modal emotion system for a real-time therapy chatbot. Lahore.",
+        text: "Built and delivered AI/ML solutions across retail, clinical, and manufacturing domains, including predictive models, an enterprise legal RAG system, and a dual-modal emotion recognition system powering a real-time therapy chatbot. Worked on applied machine learning, document intelligence, retrieval-augmented generation, and intelligent automation, translating client requirements into practical AI solutions.",
+    },
+    {
+        when: "Jun 2023 — Present",
+        title: "Freelance · Senior AI/ML Engineer",
+        text: "Working with international clients to design, develop, and integrate end-to-end AI/ML solutions. Responsibilities span problem analysis, solution architecture, model and application development, backend integration, deployment, and technical communication, with a focus on delivering practical systems aligned with business requirements.",
     },
 ];
 
@@ -397,6 +402,18 @@ const PRACTICE = [
             "Each project is traced in Langfuse and watched in Prometheus and Grafana.",
             "RAG and agent answers are scored with RAGAS and DeepEval.",
             "The finance assistant also keeps 59 regression tests on its routes.",
+        ],
+    },
+    {
+        title: "Production AI Engineering",
+        points: [
+            "LLM evaluation and regression testing.",
+            "Caching and rate limiting.",
+            "API gateway authentication.",
+            "Structured output validation.",
+            "Retry, timeout and fallback strategies.",
+            "Observability and distributed tracing.",
+            "Security and prompt injection mitigation.",
         ],
     },
 ];
@@ -538,14 +555,20 @@ function mount() {
     expWrap.append(sectionHead(
         "02  ·  Engineering Experience",
         "What actually shipped.",
-        "Two roles, then the engineering inside them. The numbers are from that work."
+        "Three roles, then the engineering inside them. The numbers are from that work."
     ));
     const roles = el("div", "xp-roles");
     ROLES.forEach((role) => {
         const card = el("article", "xp-role");
         card.append(el("p", "xp-kicker", role.when));
         card.append(el("h3", null, role.title));
-        card.append(el("p", null, role.text));
+        if (role.points) {
+            const list = el("ul");
+            role.points.forEach((point) => list.append(el("li", null, point)));
+            card.append(list);
+        } else if (role.text) {
+            card.append(el("p", null, role.text));
+        }
         roles.append(card);
     });
     expWrap.append(roles);
