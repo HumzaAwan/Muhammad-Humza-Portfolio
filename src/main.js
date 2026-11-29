@@ -1,3 +1,5 @@
+import "./expertise.js";
+
 // 1. Initialize Lenis (Smooth Scroll) - Optimized Integration
 const lenis = new Lenis({
     duration: 1.2,
@@ -56,7 +58,7 @@ magneticBtns.forEach(btn => {
 });
 
 // 3. Loader Sequence & Initialization
-window.addEventListener("load", () => {
+function startLoader() {
     // Make body visible (CSS hid it to prevent FOUC)
     gsap.set("body", { autoAlpha: 1 });
     // Explicitly set initial states for hero elements to avoid CSS conflicts
@@ -102,15 +104,9 @@ window.addEventListener("load", () => {
         duration: 1.2,
         ease: "power3.out"
     }, "-=1.0")
-    // Typewriter start
-    .add(() => {
-        gsap.to('#typewriter', {
-            text: "Coding | UX UI | Graphic Design",
-            duration: 3,
-            ease: "none"
-        });
-    }, "-=0.5");
-});
+}
+if (document.readyState === "complete") startLoader();
+else window.addEventListener("load", startLoader);
 // Backup timeout in case window.load fails (e.g., slow image)
 setTimeout(() => {
     if (document.querySelector('.loader-overlay').style.display !== 'none') {
@@ -135,12 +131,52 @@ gsap.utils.toArray('.parallax-element').forEach(el => {
     });
 });
 
-// 5. Marquee Animation
-gsap.to(".marquee-track", {
-    xPercent: -50,
-    ease: "none",
-    duration: 20,
-    repeat: -1
+// 5. Save the CV from memory so IDM cannot cancel Chrome's download.
+const cvLink = document.getElementById("download-cv");
+if (cvLink) {
+    cvLink.addEventListener("click", async (event) => {
+        event.preventDefault();
+        let handle = null;
+        if (window.showSaveFilePicker) {
+            try {
+                handle = await window.showSaveFilePicker({
+                    suggestedName: "Muhammad-Humza-CV.pdf",
+                    types: [{ description: "PDF", accept: { "application/pdf": [".pdf"] } }],
+                });
+            } catch (error) {
+                if (error && error.name === "AbortError") return;
+            }
+        }
+        const response = await fetch(cvLink.getAttribute("href"), { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.arrayBuffer();
+        if (data.byteLength < 1000) return;
+        const blob = new Blob([data], { type: "application/pdf" });
+        if (handle) {
+            const writable = await handle.createWritable();
+            await writable.write(blob);
+            await writable.close();
+            return;
+        }
+        const url = URL.createObjectURL(blob);
+        const save = document.createElement("a");
+        save.href = url;
+        save.download = "Muhammad-Humza-CV.pdf";
+        document.body.appendChild(save);
+        save.click();
+        save.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+}
+
+// 6. Anchor links follow Lenis so START A PROJECT lands on Get in Touch
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        lenis.scrollTo(target, { offset: -20 });
+    });
 });
 
 // 6. Map Pin Drop (Bi-directional)
@@ -152,8 +188,7 @@ const mapTl = gsap.timeline({
         toggleActions: "play reverse play reverse"
     }
 });
-mapTl.from("#map-container", { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(1.7)" })
-     .to("#map-pin", { y: 0, opacity: 1, duration: 0.5, ease: "bounce.out" }, "-=0.3");
+mapTl.from("#map-container", { scale: 0.8, opacity: 0, duration: 0.8, ease: "back.out(1.7)" });
 
 // 7. General Reveal Animations (Bi-directional)
 gsap.utils.toArray('[data-gsap="fade"]').forEach(el => {
@@ -181,10 +216,8 @@ gsap.utils.toArray('[data-gsap="slide-up"]').forEach(el => {
 
 // 8. Age & Stats Calculator
 function updateTimeBasedStats() {
-    const birthDate = new Date('2008-06-10T11:10:00');
-    const careerStartDate = new Date('2019-06-10T00:00:00'); // Assuming started around age 11
+    const birthDate = new Date('2002-06-26T00:00:00+05:00');
     const now = new Date();
-    // --- AGE CALCULATION ---
     let years = now.getFullYear() - birthDate.getFullYear();
     let months = now.getMonth() - birthDate.getMonth();
     let days = now.getDate() - birthDate.getDate();
@@ -219,22 +252,6 @@ function updateTimeBasedStats() {
         const secPercent = (seconds / 60) * 100;
         els.secBar.style.width = `${secPercent}%`;
     }
-    // --- CAREER STATS CALCULATION ---
-    // Calculate Experience
-    let expYears = now.getFullYear() - careerStartDate.getFullYear();
-    let expMonths = now.getMonth() - careerStartDate.getMonth();
-    if (expMonths < 0) {
-        expYears--;
-        expMonths += 12;
-    }
-    // Format experience (e.g., 5+)
-    const expEl = document.getElementById('dynamic-exp');
-    if(expEl) expEl.innerText = `${expYears}+`;
-    // Calculate Projects (Approximate rate: 1.5 projects per month since start)
-    const totalMonthsSinceStart = (expYears * 12) + expMonths;
-    const estimatedProjects = Math.floor(totalMonthsSinceStart * 1.5) + 20; // +20 base
-    const projEl = document.getElementById('dynamic-projects');
-    if(projEl) projEl.innerText = `${estimatedProjects}+`;
 }
 setInterval(updateTimeBasedStats, 1000);
 updateTimeBasedStats();
@@ -260,34 +277,6 @@ ScrollTrigger.create({
     invalidateOnRefresh: true,
     anticipatePin: 1
 });
-
-// 10. Timeline Line Drawing
-gsap.to("#scroll-line", {
-    height: "100%",
-    ease: "none",
-    scrollTrigger: {
-        trigger: ".timeline-line",
-        start: "top center",
-        end: "bottom center",
-        scrub: 0.5
-    }
-});
-// Force refresh triggers after window load to ensure accurate measurements
 window.addEventListener("load", () => {
     ScrollTrigger.refresh();
-});
-// Service Items Stagger (Bi-directional)
-gsap.utils.toArray('[data-gsap="service-item"]').forEach((item, i) => {
-    gsap.from(item, {
-        scrollTrigger: {
-            trigger: item,
-            start: "top 90%",
-            end: "bottom top",
-            toggleActions: "play reverse play reverse"
-        },
-        y: 50,
-        opacity: 0,
-        duration: 0.8,
-        delay: i * 0.1
-    });
 });

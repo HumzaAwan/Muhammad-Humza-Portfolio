@@ -89,6 +89,10 @@ body {
 }
 /* Typography & Utilities */
 .font-mono { font-family: 'Space Mono', monospace; }
+.text-stroke {
+    -webkit-text-stroke: 1.5px #111;
+    color: transparent;
+}
 /* Initial states for animations */
 .hero-reveal, .hero-img-container {
     opacity: 0;
@@ -102,6 +106,9 @@ body {
     background-size: 50px 50px;
 }
 /* Map Styles */
+.lahore-map {
+    filter: grayscale(1) contrast(1.05);
+}
 .map-svg path {
     fill: #e5e5e5;
     stroke: #fff;
@@ -117,16 +124,31 @@ body {
 }
 /* Magnetic Button */
 .magnetic-btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+#contact .magnetic-btn i {
+    display: block;
+    line-height: 1;
+    font-size: 1.75rem;
 }
 /* Image Mask */
 .hero-img-container {
+    background: #000;
     clip-path: polygon(10% 0, 100% 0, 100% 90%, 0% 100%);
     transition: clip-path 0.5s;
 }
 .hero-img-container:hover {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.hero-img-container img {
+    filter: none;
+}
+.schema-panel {
+    letter-spacing: 0.04em;
 }
 /* Age Box */
 .age-digit {
@@ -156,6 +178,20 @@ body {
 /* Horizontal Scroll */
 .work-item {
     will-change: transform;
+}
+.marquee-track {
+    animation: marquee-roll 28s linear infinite;
+}
+.marquee-chunk {
+    flex: none;
+    white-space: nowrap;
+}
+@keyframes marquee-roll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
 }
 
 /* Custom Tailwind Animations */

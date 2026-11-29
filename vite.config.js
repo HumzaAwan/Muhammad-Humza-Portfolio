@@ -4,6 +4,18 @@ import javascriptObfuscator from 'vite-plugin-javascript-obfuscator';
 
 export default defineConfig({
   plugins: [
+    {
+      name: 'cv-as-download',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const path = req.url ? req.url.split('?')[0] : '';
+          if (path === '/Muhammad-Humza-CV.pdf') {
+            res.setHeader('Content-Type', 'application/pdf');
+          }
+          next();
+        });
+      },
+    },
     javascriptObfuscator({
       // Obfuscate JS: enable string array encoding and rotation for "encryption-like" effect
       rotateStringArray: true,
