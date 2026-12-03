@@ -1,4 +1,5 @@
 import "./expertise.js";
+import { mountHeroWarp } from "./hero-warp.js";
 
 // 1. Initialize Lenis (Smooth Scroll) - Optimized Integration
 const lenis = new Lenis({
@@ -19,6 +20,7 @@ gsap.ticker.add((time) => {
 gsap.ticker.lagSmoothing(0);
 // Sync GSAP ScrollTrigger
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
+mountHeroWarp();
 
 // 2. Custom Cursor Logic (Magnetic)
 const cursorDot = document.querySelector('.cursor-dot');
