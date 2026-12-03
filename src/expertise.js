@@ -558,7 +558,13 @@ function mount() {
         "Three roles, then the engineering inside them. The numbers are from that work."
     ));
     const roles = el("div", "xp-roles");
+    const roleLine = el("span", "xp-role-line");
+    roleLine.setAttribute("aria-hidden", "true");
+    roles.append(roleLine);
     ROLES.forEach((role) => {
+        const row = el("div", "xp-role-row");
+        const node = el("span", "xp-role-node");
+        node.setAttribute("aria-hidden", "true");
         const card = el("article", "xp-role");
         card.append(el("p", "xp-kicker", role.when));
         card.append(el("h3", null, role.title));
@@ -569,7 +575,8 @@ function mount() {
         } else if (role.text) {
             card.append(el("p", null, role.text));
         }
-        roles.append(card);
+        row.append(node, card);
+        roles.append(row);
     });
     expWrap.append(roles);
     expWrap.append(el("p", "xp-edu", "BS Business Analytics · FAST NUCES · 2021–2025"));

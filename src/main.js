@@ -1,5 +1,6 @@
 import "./expertise.js";
 import { mountHeroWarp } from "./hero-warp.js";
+import { mountContactLiquid } from "./contact-liquid.js";
 
 // 1. Initialize Lenis (Smooth Scroll) - Optimized Integration
 const lenis = new Lenis({
@@ -21,6 +22,7 @@ gsap.ticker.lagSmoothing(0);
 // Sync GSAP ScrollTrigger
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
 mountHeroWarp();
+mountContactLiquid();
 
 // 2. Custom Cursor Logic (Magnetic)
 const cursorDot = document.querySelector('.cursor-dot');
@@ -216,7 +218,141 @@ gsap.utils.toArray('[data-gsap="slide-up"]').forEach(el => {
     });
 });
 
-// 8. Age & Stats Calculator
+function cubicBezierEase(x1, y1, x2, y2) {
+    const cx = 3 * x1;
+    const bx = 3 * (x2 - x1) - cx;
+    const ax = 1 - cx - bx;
+    const cy = 3 * y1;
+    const by = 3 * (y2 - y1) - cy;
+    const ay = 1 - cy - by;
+    const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
+    const sampleY = (t) => ((ay * t + by) * t + cy) * t;
+    const slopeX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+    return (progress) => {
+        let t = progress;
+        for (let i = 0; i < 6; i += 1) {
+            const diff = sampleX(t) - progress;
+            const slope = slopeX(t);
+            if (Math.abs(diff) < 1e-5 || Math.abs(slope) < 1e-5) break;
+            t -= diff / slope;
+        }
+        return sampleY(Math.max(0, Math.min(1, t)));
+    };
+}
+
+// 8. Experience timeline. GSAP is the animation library already on the page.
+const roleLine = document.querySelector(".xp-role-line");
+const roleRows = gsap.utils.toArray("#experience .xp-role-row");
+const lockEase = cubicBezierEase(0.22, 1, 0.36, 1);
+if (roleLine && roleRows.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const lineProgress = { value: 0 };
+    gsap.set(roleLine, { scaleY: 0, transformOrigin: "top center" });
+    ScrollTrigger.create({
+        trigger: ".xp-roles",
+        start: "top 70%",
+        end: "bottom 65%",
+        onRefresh: (self) => gsap.set(roleLine, { scaleY: self.progress }),
+        onUpdate: (self) => {
+            gsap.to(lineProgress, {
+                value: self.progress,
+                duration: 0.55,
+                ease: "power3.out",
+                overwrite: true,
+                onUpdate: () => gsap.set(roleLine, { scaleY: lineProgress.value }),
+            });
+        },
+    });
+    roleRows.forEach((row) => {
+        const node = row.querySelector(".xp-role-node");
+        const card = row.querySelector(".xp-role");
+        gsap.set(node, { scale: 0, transformOrigin: "center center" });
+        gsap.set(card, { x: 20, autoAlpha: 0 });
+        const enter = () => ({
+            trigger: row,
+            start: "top 72%",
+            once: true,
+        });
+        gsap.to(node, {
+            scale: 1,
+            duration: 0.42,
+            ease: "back.out(1.5)",
+            scrollTrigger: enter(),
+        });
+        gsap.to(card, {
+            x: 0,
+            autoAlpha: 1,
+            duration: 0.45,
+            delay: 0.08,
+            ease: lockEase,
+            scrollTrigger: enter(),
+            onComplete: () => gsap.set(card, { clearProps: "transform" }),
+        });
+    });
+}
+
+// 9. Each stack card flies in from beyond the screen edge while that card enters.
+const bento = document.querySelector("#expertise .xp-bento");
+const bentoCards = gsap.utils.toArray("#expertise .xp-card");
+const bentoPhone = window.matchMedia("(max-width: 700px)");
+if (bento && bentoCards.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let bentoFlights = bentoCards.map((card, index) => bentoFlight(card, bento, index));
+    ScrollTrigger.addEventListener("refreshInit", () => {
+        bentoFlights = bentoCards.map((card, index) => bentoFlight(card, bento, index));
+    });
+    bentoCards.forEach((card, index) => {
+        gsap.set(card, { force3D: true });
+        gsap.fromTo(card, {
+            x: () => bentoFlights[index].x,
+            y: () => bentoFlights[index].y,
+            rotation: () => bentoFlights[index].rotation,
+            scale: () => (bentoPhone.matches ? 0.94 : 0.9),
+        }, {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+                trigger: card,
+                start: "top bottom",
+                end: bentoPhone.matches ? "center 55%" : "center 38%",
+                scrub: bentoPhone.matches ? 1.15 : 1.05,
+                invalidateOnRefresh: true,
+            },
+        });
+    });
+}
+
+function bentoFromLeft(card, bento, index) {
+    if (window.matchMedia("(max-width: 700px)").matches) return index % 2 === 0;
+    const full = card.offsetWidth > bento.clientWidth * 0.9;
+    if (!full) return card.offsetLeft + card.offsetWidth / 2 < bento.clientWidth / 2;
+    const fullCards = gsap.utils.toArray(bento.querySelectorAll(".xp-card")).filter((item) => item.offsetWidth > bento.clientWidth * 0.9);
+    return fullCards.indexOf(card) % 2 === 0;
+}
+
+function bentoFlight(card, bento, index) {
+    const fromLeft = bentoFromLeft(card, bento, index);
+    const rowTops = [];
+    gsap.utils.toArray(bento.querySelectorAll(".xp-card")).forEach((item) => {
+        if (!rowTops.some((top) => Math.abs(top - item.offsetTop) < 12)) rowTops.push(item.offsetTop);
+    });
+    rowTops.sort((a, b) => a - b);
+    const row = Math.max(0, rowTops.findIndex((top) => Math.abs(top - card.offsetTop) < 12));
+    const along = row / Math.max(1, rowTops.length - 1);
+    const phone = window.matchMedia("(max-width: 700px)").matches;
+    const layoutLeft = bento.getBoundingClientRect().left + card.offsetLeft;
+    const pastEdge = phone
+        ? Math.max(window.innerWidth * 0.7, 280)
+        : Math.max(window.innerWidth * 0.42, 360);
+    const x = fromLeft
+        ? -(layoutLeft + card.offsetWidth + pastEdge)
+        : window.innerWidth - layoutLeft + pastEdge;
+    const y = (card.offsetTop + card.offsetHeight / 2 < bento.clientHeight / 2 ? -1 : 1) * (phone ? 16 : 30 + along * 16);
+    return { x, y, rotation: fromLeft ? (phone ? -2 : -4) : (phone ? 2 : 4) };
+}
+
+// 10. Age & Stats Calculator
 function updateTimeBasedStats() {
     const birthDate = new Date('2002-06-26T00:00:00+05:00');
     const now = new Date();

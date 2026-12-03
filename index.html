@@ -128,6 +128,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
     <!-- Lenis for Smooth Scrolling -->
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <!-- Pixi: liquid displacement on the contact background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.4.2/pixi.min.js"></script>
     <!-- External CSS -->
     <link rel="stylesheet" href="./src/main.css">
     <link rel="stylesheet" href="./src/expertise.css">
@@ -492,9 +494,10 @@
         <div id="expertise-root"></div>
         <!-- Contact Section -->
         <section id="contact" class="py-20 md:py-32 bg-black text-white relative overflow-hidden">
-            <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+            <div id="contact-liquid" aria-hidden="true"></div>
+            <div id="contact-cubes" class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
             <div class="container mx-auto px-6 relative z-10 flex flex-col items-center text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-9xl font-black mb-12 hover:tracking-wide transition-all duration-500 cursor-default">GET IN <span class="fill-accent">TOUCH</span></h2>
+                <h2 id="contact-title" class="text-5xl sm:text-6xl md:text-9xl font-black mb-12 hover:tracking-wide transition-[letter-spacing] duration-500 cursor-default">GET IN <span class="fill-accent">TOUCH</span></h2>
                 <div class="flex flex-wrap justify-center gap-8 mb-20">
                     <a href="https://github.com/HumzaAwan" target="_blank" rel="noopener noreferrer" class="magnetic-btn w-20 h-20 md:w-24 md:h-24 rounded-full border border-gray-700 flex items-center justify-center text-3xl hover:bg-[#ff5f00] hover:text-black hover:border-[#ff5f00] hover:scale-110 transition-all duration-300" aria-label="GitHub">
                         <i class="ri-github-fill"></i>
