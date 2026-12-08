@@ -11,16 +11,20 @@ Senior AI/ML Engineer in Lahore, Pakistan. Builds generative AI, agentic systems
 
 ## Experience
 
-- AI/ML Engineer, YAMSOL (Jun 2025–present): production AI for NEMT, including voice agents, multi-agent dispatch, a real-time dispatch board, and ETA and will-call models, across Python, FastAPI, deployment, and observability.
-- AI/ML Engineer, Vebtual (Feb 2024–Apr 2025): predictive models for retail, clinical, and manufacturing work, an enterprise legal RAG system, and a dual-modal emotion system for a real-time therapy chatbot.
+- AI/ML Engineer, YAMSOL (Jun 2025–Dec 2026): full-stack NEMT dispatch for 10+ companies, 1,000+ drivers, and 10,000+ daily trips, with client-reported 30–50% daily gross revenue gains. Cost-based assignment cut planning time 80%+ and manual scheduling 60%. Self-hosted OSRM avoided up to $90K a month and $776K–$1M a year in routing API charges. Multi-agent voice at 1,000+ daily requests and about 700–900 ms speech latency. Outbound calling at 5,000+ daily confirmation calls in English and Spanish. Will-call and cancellation models improved dispatch accuracy 15–20%.
+- AI/ML Engineer, Vebtual (Feb 2024–Apr 2025): 5+ models across retail, healthcare, and manufacturing. Retail overstock down about 18% across 10+ stores. BERT tags on 5,000+ records at 89% accuracy. Predictive maintenance cut unplanned downtime about 25%. Emotion system at 85%. Legal RAG over 500+ PDFs cut research time about 40%.
 - Freelance Senior AI/ML Engineer (Jun 2023–present): end-to-end AI/ML systems for international clients, from problem analysis and architecture through development, integration, deployment, and technical communication.
-- BS Business Analytics, FAST NUCES (2021–2025).
+- BS Business Analytics, FAST NUCES (2021–2025), CGPA 3.08/4.00. AWS Academy Cloud Foundations. IELTS C1.
 
 ## Projects
 
-- NEMT Voice Mesh: orchestrator with dispatcher, manager, and broker agents, 18+ tools, Twilio, sub-second inference on 200+ daily requests.
+- AI Dispatch Optimization: 10+ NEMT companies, 1,000+ drivers, 10,000+ daily trips. Planning from 5–6 hours to under 30 minutes. OSRM replaced Google Maps routing and avoided $776K–$1M a year in API charges.
+- Multi-Agent Voice Platform: orchestrator, specialized sub-agents, 18+ tools, RBAC, 1,000+ daily requests, 700–900 ms speech latency, load-tested at 200+ concurrent calls.
+- Outbound AI Voice Agent: 5,000+ daily trip-confirmation calls in English and Spanish, with voicemail detection and human review.
+- RunPod Inference Layer: Caddy and Node.js health checks, retries, and direct WebSocket routing for Twilio audio.
 - Legal RAG: 500+ legal PDFs, hierarchical and semantic chunks, Pinecone plus BM25. About 40% less research time on that engagement.
-- Finance assistant: 7-node LangGraph, hybrid RAG, FastAPI, 59 regression tests.
+- Finance assistant: 7-node LangGraph, hybrid RAG over 16 US/UK finance documents, FCA-oriented guardrails, 59 regression tests.
+- Open source: BeeAI Framework retry-handling fix (TypeScript). Backlot HubSpot property serialization (Python).
 
 ## Questions
 
@@ -31,10 +35,10 @@ What does he specialize in?
 Large language models, multi-agent systems, RAG, LangGraph, LangChain, MCP, and taking those systems from a proof of concept into production.
 
 What production systems has he developed?
-At Yamsol, the NEMT Voice Mesh: one orchestrator with dispatcher, manager, and broker agents, 18+ tools, and Twilio voice on 200+ requests a day. At Vebtual, a legal RAG system over 500+ PDFs, retail forecasts, clinical text models, a manufacturing maintenance model, and a computer-vision emotion system.
+At Yamsol, a dispatch platform for 10,000+ daily trips, a multi-agent voice platform at 1,000+ daily requests, outbound calling at 5,000+ calls a day, and the RunPod inference layer in front of that voice path. Self-hosted routing avoided $776K–$1M a year in third-party API charges. At Vebtual, a legal RAG system over 500+ PDFs, retail forecasts, clinical text models, a manufacturing maintenance model, and a computer-vision emotion system.
 
 What is his RAG experience?
-The legal system uses hierarchical and semantic chunking, OpenAI embeddings in Pinecone, and BM25. Manual research time on that engagement fell about 40%. The finance assistant adds Chroma, rank fusion, and a cross-encoder.
+The legal system uses hierarchical and semantic chunking, OpenAI embeddings in Pinecone, and BM25. Manual research time on that engagement fell about 40%. The finance assistant adds Chroma, rank fusion, and a cross-encoder over 16 US/UK finance documents.
 
 Which industries?
 Healthcare and NEMT, transportation logistics on that desk, legal research, retail forecasting, and manufacturing maintenance. Telephony was the channel for the NEMT voice agents.

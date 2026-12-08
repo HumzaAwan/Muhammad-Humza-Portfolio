@@ -98,6 +98,7 @@ const DOMAINS = [
                     ["FastAPI", "fastapi"],
                     ["Flask", "flask"],
                     ["Django", "django"],
+                    ["Node.js", "nodedotjs"],
                 ],
             },
             {
@@ -230,6 +231,7 @@ const DOMAINS = [
                     ["Lambda", "awslambda"],
                     ["S3", "amazons3"],
                     ["AWS Bedrock"],
+                    ["RunPod"],
                     ["Vercel", "vercel"],
                 ],
             },
@@ -253,6 +255,7 @@ const DOMAINS = [
                     ["Caddy", "caddy"],
                     ["Nginx", "nginx"],
                     ["Linux", "linux"],
+                    ["OSRM"],
                     ["CI/CD"],
                 ],
             },
@@ -316,19 +319,48 @@ const DOMAINS = [
 
 const ROLES = [
     {
-        when: "Jun 2025 — Present",
+        when: "Jun 2025 — Dec 2026",
         title: "AI/ML Engineer · YAMSOL",
-        text: "Developing production AI systems for Non-Emergency Medical Transportation (NEMT), including voice agents, multi-agent dispatch workflows, a real-time dispatch board, and predictive models for ETA and will-call time estimation. Working across Python and FastAPI backend services, real-time integrations, deployment, and observability to build reliable AI-powered transportation operations.",
+        points: [
+            "Independently engineered a full-stack dispatch platform for 10+ NEMT companies, supporting 1,000+ drivers and 10,000+ daily trips, contributing to client-reported 30–50% daily gross revenue improvements.",
+            "Designed a cost-based driver-trip assignment engine for availability, multi-leg trips, shared rides, and dynamic scheduling. Planning time fell 80%+ (5–6 hours to under 30 minutes) and manual scheduling effort fell 60%.",
+            "Replaced paid Google Maps routing with self-hosted OSRM, avoiding up to $90K a month and $776K–$1M a year in third-party API charges across 10+ companies at five planning runs a day.",
+            "Co-architected a production multi-agent voice platform with an orchestrator, specialized sub-agents, 18+ tools, and role-based access control, handling 1,000+ daily requests.",
+            "Optimized Faster-Whisper, VAD, WebSocket, and TTS pipelines, cutting response latency 40%+ to about 700–900 ms, excluding tool execution. Load-tested for 200+ concurrent calls.",
+            "Built outbound AI calling that automates 5,000+ daily trip-confirmation calls in English and Spanish, with conversational decisions, voicemail detection, and human review.",
+            "Developed will-call and trip-cancellation models that improved dispatch accuracy by 15–20%, plus a receipt OCR service for billing adjustments.",
+            "Deployed inference on RunPod behind Caddy, Node.js, and Docker, with health checks, request buffering, retries, and WebSocket routing. Monitored services with Kubernetes, Langfuse, and Prometheus.",
+        ],
     },
     {
         when: "Feb 2024 — Apr 2025",
         title: "AI/ML Engineer · Vebtual",
-        text: "Built and delivered AI/ML solutions across retail, clinical, and manufacturing domains, including predictive models, an enterprise legal RAG system, and a dual-modal emotion recognition system powering a real-time therapy chatbot. Worked on applied machine learning, document intelligence, retrieval-augmented generation, and intelligent automation, translating client requirements into practical AI solutions.",
+        points: [
+            "Designed and deployed 5+ machine learning models with Python, TensorFlow, and Hugging Face across retail, healthcare, and manufacturing.",
+            "Sales forecasting across 10+ retail locations lowered overstock costs by about 18%.",
+            "BERT classification across 5,000+ patient records reached 89% accuracy.",
+            "Predictive maintenance models reduced unplanned manufacturing downtime by about 25%.",
+            "Co-developed a real-time therapy chatbot emotion system: a CNN on FER+ plus speech features (MFCCs, jitter, shimmer) in a stacked XGBoost and SVM model, at 85% accuracy, with chatbot tone updating at inference.",
+            "Engineered a production legal RAG chatbot for a US law firm over 500+ PDFs, using hierarchical and semantic chunking, OpenAI embeddings, Pinecone, and hybrid dense plus BM25 retrieval. Manual research time fell about 40%.",
+        ],
     },
     {
         when: "Jun 2023 — Present",
         title: "Freelance · Senior AI/ML Engineer",
         text: "Working with international clients to design, develop, and integrate end-to-end AI/ML solutions. Responsibilities span problem analysis, solution architecture, model and application development, backend integration, deployment, and technical communication, with a focus on delivering practical systems aligned with business requirements.",
+    },
+];
+
+const OPEN_SOURCE = [
+    {
+        title: "BeeAI Framework",
+        href: "https://github.com/i-am-bee/beeai-framework/pull/2085",
+        text: "TypeScript. Fixed ToolCallingAgent retry handling so totalMaxRetries: 0 is respected, using nullish coalescing, and added regression tests.",
+    },
+    {
+        title: "Backlot",
+        href: "https://github.com/brekkylab/backlot/pull/1622",
+        text: "Python. Improved HubSpot numeric, boolean, and list property serialization, with regression coverage across listing, GET, search, batch operations, and property projections.",
     },
 ];
 
@@ -344,16 +376,16 @@ const PRACTICE = [
     {
         title: "Generative AI & LLM Engineering",
         points: [
-            "Ollama and smaller conversational models on a live dispatch line: confirm, cancel, reschedule, and answer ETA or driver-status questions.",
+            "Ollama on the live dispatch line, and GPT-4o on outbound confirmation and cancellation calls.",
             "Structured outputs for finance queries, and OpenAI embeddings over the legal corpus.",
-            "Voice-path latency down by more than 40%, with sub-second inference across 200+ requests a day.",
+            "Voice-path latency down 40%+ to about 700–900 ms, excluding tool execution, across 1,000+ daily requests.",
         ],
     },
     {
         title: "Agentic AI & Multi-Agent Systems",
         points: [
-            "One orchestrator and three sub-agents — dispatcher, manager, broker — each limited to its own tools.",
-            "18+ tools for booking, cancellation, trip lookup, and driver assignment.",
+            "One orchestrator and specialized sub-agents, each limited by role-based access, with 18+ tools for booking, cancellation, trip lookup, and driver assignment.",
+            "The voice platform handles 1,000+ daily requests. Outbound calling covers 5,000+ confirmation calls a day.",
             "A 7-node LangGraph for personal finance, with intent routing that falls back to a heuristic when the model is unsure.",
         ],
     },
@@ -361,22 +393,22 @@ const PRACTICE = [
         title: "RAG & Knowledge Engineering",
         points: [
             "500+ legal PDFs, chunked hierarchically and semantically so a clause stays intact.",
-            "Dense vectors in Pinecone plus BM25. The finance assistant adds Chroma, reciprocal rank fusion, and a cross-encoder.",
-            "Manual legal research time on that engagement fell about 40%.",
+            "Dense vectors in Pinecone plus BM25. The finance assistant adds Chroma, reciprocal rank fusion, and a cross-encoder over 16 US/UK finance documents.",
+            "Manual legal research time on that engagement fell about 40%. Finance routes keep FCA-oriented guardrails.",
         ],
     },
     {
         title: "Machine Learning Engineering",
         points: [
-            "ETA and will-call models inside dispatch: accuracy up 15–20%, manual scheduling effort down about 60%.",
+            "Will-call and cancellation models inside dispatch: accuracy up 15–20%. The assignment engine cut planning time 80%+ and manual scheduling about 60%.",
             "Retail forecast across 10+ stores (overstock about 18% lower), BERT tags on 5,000+ clinical records at 89% accuracy, and a maintenance model that cut unplanned downtime about 25%.",
         ],
     },
     {
         title: "Voice AI & Real-Time Systems",
         points: [
-            "Faster-Whisper, text-to-speech, voice activity detection, and WebSockets in one speech pipeline.",
-            "Twilio inbound and outbound, including voicemail handling and an SMS fallback.",
+            "Faster-Whisper, text-to-speech, voice activity detection, and WebSockets in one speech pipeline. Load-tested at 200+ concurrent calls.",
+            "Outbound workflows automate 5,000+ daily trip-confirmation calls in English and Spanish, with voicemail detection, recordings, and human review.",
             "Kokoro TTS with live CPU and GPU monitoring, built as an independent project.",
         ],
     },
@@ -384,16 +416,16 @@ const PRACTICE = [
         title: "Backend & Distributed Systems",
         points: [
             "FastAPI services, REST, Redis session memory, and server-sent events for the finance assistant.",
-            "React, Python, and Firebase dispatch board with live filtering and drag-and-drop reassignment.",
-            "The voice agent runs as microservices around the speech and tool path.",
+            "React, FastAPI, and MongoDB dispatch platform with review-before-publish planning for 10+ companies.",
+            "Caddy and Node.js in front of RunPod: health checks, request buffering, retries, and direct WebSocket routing for Twilio audio.",
         ],
     },
     {
         title: "Deployment",
         points: [
             "Caddy in front of Docker and Kubernetes.",
-            "The same services run on a local server, a virtual VPS, and AWS.",
-            "That path covers the voice mesh, the legal RAG system, the finance assistant, and the vision pipeline.",
+            "RunPod inference endpoints sit behind readiness polling, timeouts, and retry handling, on Docker and Kubernetes.",
+            "That path covers dispatch, the voice platform, outbound calling, the legal RAG system, and the finance assistant.",
         ],
     },
     {
@@ -423,19 +455,19 @@ const INDUSTRIES = [
         icon: "ri-heart-pulse-line",
         title: "Healthcare & NEMT",
         tag: "Production",
-        text: "Trip booking, cancellation, driver assignment, and ETA on a medical transport desk at Yamsol. At Vebtual: condition and urgency tags on 5,000+ records, and a live emotion system for a therapy chatbot.",
+        text: "Dispatch, voice, and billing for 10+ NEMT companies at Yamsol: 1,000+ drivers, 10,000+ daily trips, and client-reported 30–50% daily gross revenue gains. Receipt OCR for billing adjustments. At Vebtual: tags on 5,000+ records at 89% accuracy, and a live emotion system at 85% for a therapy chatbot.",
     },
     {
         icon: "ri-route-line",
         title: "Transportation & Logistics",
         tag: "Production",
-        text: "Scheduling, will-call timing, and drag-and-drop reassignment inside that same NEMT operation.",
+        text: "Cost-based driver-trip assignment for multi-leg trips, shared rides, and dynamic scheduling. Planning time down 80%+, from 5–6 hours to under 30 minutes, and manual scheduling down 60%. Self-hosted OSRM replaced Google Maps and avoided up to $90K a month, $776K–$1M a year, in routing API charges at five planning runs a day.",
     },
     {
         icon: "ri-scales-3-line",
         title: "Legal",
         tag: "Production",
-        text: "Retrieval over 500+ PDFs for a US law firm. Clause-level chunks and hybrid search. Research time on that work fell about 40%.",
+        text: "Retrieval over 500+ PDFs for a US law firm. Hierarchical and semantic chunks, OpenAI embeddings, Pinecone, and hybrid dense plus BM25 search. Research time on that work fell about 40%.",
     },
     {
         icon: "ri-store-2-line",
@@ -453,7 +485,7 @@ const INDUSTRIES = [
         icon: "ri-phone-line",
         title: "Telephony",
         tag: "Applied",
-        text: "Twilio inbound and outbound on the NEMT line, with voicemail and SMS fallback. The client work is medical transport. Telephony is the channel.",
+        text: "Outbound AI calling on the NEMT line: 5,000+ daily trip-confirmation calls in English and Spanish, with voicemail detection, recordings, transcripts, and human review. Load-tested at 200+ concurrent calls. The client work is medical transport. Telephony is the channel.",
     },
     {
         icon: "ri-flashlight-line",
@@ -467,6 +499,24 @@ function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
     if (text != null) node.textContent = text;
+    return node;
+}
+
+const KEY_RE = /\$\d[\d,]*(?:\.\d+)?[KMB](?:[–-]\$?\d[\d,]*(?:\.\d+)?[KMB])?|\d[\d,]*(?:\s*[–-]\s*\d[\d,]*)?\s*(?:%\+|%|\+|(?:hours|minutes|ms)\b)|\b(?:16|59)\b|\b7-node\b/gi;
+
+function appendKeyed(parent, text) {
+    let last = 0;
+    for (const match of text.matchAll(KEY_RE)) {
+        if (match.index > last) parent.append(document.createTextNode(text.slice(last, match.index)));
+        parent.append(el("strong", "xp-key", match[0]));
+        last = match.index + match[0].length;
+    }
+    if (last < text.length) parent.append(document.createTextNode(text.slice(last)));
+}
+
+function keyed(tag, className, text) {
+    const node = el(tag, className);
+    appendKeyed(node, text);
     return node;
 }
 
@@ -518,8 +568,8 @@ function assertStack() {
     const take = (groups) => groups?.forEach((group) => group.items?.forEach((item) => names.push(item[0])));
     DOMAINS.forEach((domain) => take(domain.groups));
     const unique = new Set(names);
-    if (unique.size !== names.length || names.length !== 82) {
-        console.error("Tech stack must list 82 unique names.", names.length, unique.size, names);
+    if (unique.size !== names.length || names.length !== 85) {
+        console.error("Tech stack must list 85 unique names.", names.length, unique.size, names);
     }
 }
 
@@ -570,22 +620,42 @@ function mount() {
         card.append(el("h3", null, role.title));
         if (role.points) {
             const list = el("ul");
-            role.points.forEach((point) => list.append(el("li", null, point)));
+            role.points.forEach((point) => list.append(keyed("li", null, point)));
             card.append(list);
         } else if (role.text) {
-            card.append(el("p", null, role.text));
+            card.append(keyed("p", null, role.text));
         }
         row.append(node, card);
         roles.append(row);
     });
     expWrap.append(roles);
-    expWrap.append(el("p", "xp-edu", "BS Business Analytics · FAST NUCES · 2021–2025"));
+    expWrap.append(el("p", "xp-edu", "BS Business Analytics · FAST NUCES · 2021–2025 · CGPA 3.08/4.00 · AWS Academy Cloud Foundations · IELTS C1"));
+    expWrap.append(el("h3", "xp-oss-title", "Open source"));
+    const oss = el("div", "xp-eng");
+    OPEN_SOURCE.forEach((item) => {
+        const card = el("article", "xp-oss-card");
+        const link = el("a", "xp-oss-link");
+        link.href = item.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", `Open the ${item.title} pull request on GitHub`);
+        const icon = document.createElement("i");
+        icon.className = "ri-arrow-right-up-line";
+        icon.setAttribute("aria-hidden", "true");
+        link.append(icon);
+        card.append(link);
+        card.append(el("h3", null, item.title));
+        card.append(keyed("p", null, item.text));
+        oss.append(card);
+    });
+    expWrap.append(oss);
+    expWrap.append(el("h3", "xp-oss-title", "Engineering"));
     const practice = el("div", "xp-eng");
     PRACTICE.forEach((item) => {
         const card = el("article");
         card.append(el("h3", null, item.title));
         const list = el("ul");
-        item.points.forEach((point) => list.append(el("li", null, point)));
+        item.points.forEach((point) => list.append(keyed("li", null, point)));
         card.append(list);
         practice.append(card);
     });
